@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- TELA DE CONFIGURAÇÃO -->
+    <div class="setup-screen" id="setupScreen">
+        <h1>🎮 Jogo da Forca</h1>
+        <form id="setupForm">
+            <div class="form-group">
+                <label for="secretWord">Palavra Secreta:</label>
+                <input type="text" id="secretWord" required
+                       placeholder="Digite uma palavra (com ou sem acentos, números e hífens)">
+            </div>
+            <div class="form-group">
+                <label for="wordTheme">Tema da Palavra:</label>
+                <input type="text" id="wordTheme" required
+                       placeholder="Ex: Animais, Frutas, Países...">
+            </div>
+            <div class="form-group">
+                <label for="wordHint">Dica:</label>
+                <input type="text" id="wordHint" required
+                       placeholder="Digite uma dica útil">
+            </div>
+            <button type="submit" class="btn-start">Começar Jogo ▶️</button>
+        </form>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div class="game-screen hidden" id="gameScreen">
+        <div class="game-header">
+            <div class="theme" id="themeDisplay"></div>
+        </div>
+
+        <div class="game-content">
+            <div class="hangman-section">
+                <canvas id="hangmanCanvas" width="250" height="300"></canvas>
+            </div>
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-label">Erros Restantes</div>
+                    <div class="stat-value" id="errorsLeft">6</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Letras Erradas</div>
+                    <div class="stat-value" id="wrongLetters">-</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Tentativas Totais</div>
+                    <div class="stat-value" id="totalAttempts">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="word-display" id="wordDisplay"></div>
+        <div class="keyboard" id="keyboard"></div>
+    </div>
+
+    <!-- MODAL DE FIM DE JOGO -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content" id="modalContent">
+            <h2 id="modalTitle">Parabéns!</h2>
+            <div class="modal-word" id="modalWord"></div>
+            <div class="modal-buttons">
+                <button class="btn-reset" id="playAgainBtn">Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO DE DICA FLUTUANTE -->
+    <button class="hint-button" id="hintButton" title="Ver dica">💡</button>
+
+    <!-- MODAL DE DICA -->
+    <div class="hint-modal" id="hintModal">
+        <div class="hint-modal-content">
+            <button class="hint-close-btn" id="hintCloseBtn">×</button>
+            <h2>💡 Dica Final</h2>
+            <p id="hintModalText"></p>
+        </div>
+    </div>
+
+    <!-- MODAL DE ALERTA -->
+    <div class="hint-modal" id="alertModal">
+        <div class="hint-modal-content">
+            <h2 id="alertTitle">⚠️ Atenção</h2>
+            <p id="alertText"></p>
+            <button class="btn-reset" id="alertOkBtn" style="max-width:150px;margin-top:20px">OK</button>
+        </div>
+    </div>
+
+    <script src="js/HangmanGame.js"></script>
+    <script src="js/HangmanCanvas.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
